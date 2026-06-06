@@ -1,0 +1,121 @@
+Year,Quarter,Category,Channel,Orders,Revenue,Units,Avg_Discount,Avg_Rating
+2023,Q1,Apparel,In-Store,45,506679.16,234,11.56,4.09
+2023,Q1,Apparel,Mobile App,29,267718.96,154,8.62,3.93
+2023,Q1,Apparel,Online,47,520912.65,289,8.4,3.79
+2023,Q1,Electronics,In-Store,29,3621906.74,150,12.41,3.76
+2023,Q1,Electronics,Mobile App,30,4370857.03,174,7.67,4.1
+2023,Q1,Electronics,Online,44,6157819.5,222,6.14,3.86
+2023,Q1,Groceries,In-Store,38,59711.78,241,9.74,4.05
+2023,Q1,Groceries,Mobile App,32,61626.93,206,8.28,4.16
+2023,Q1,Groceries,Online,62,80325.05,363,11.45,4.08
+2023,Q1,Home & Kitchen,In-Store,41,1608486.01,269,7.56,4.24
+2023,Q1,Home & Kitchen,Mobile App,28,767629.81,156,10.18,4.14
+2023,Q1,Home & Kitchen,Online,49,1231730.69,244,10.82,3.92
+2023,Q1,Personal Care,In-Store,39,78686.83,233,8.46,4.05
+2023,Q1,Personal Care,Mobile App,23,55140.37,114,10.87,4.0
+2023,Q1,Personal Care,Online,48,102297.34,275,8.33,4.08
+2023,Q2,Apparel,In-Store,59,571601.54,328,11.02,3.86
+2023,Q2,Apparel,Mobile App,38,375036.45,213,12.76,4.24
+2023,Q2,Apparel,Online,46,609368.09,263,8.15,4.09
+2023,Q2,Electronics,In-Store,37,4984723.89,190,11.62,3.59
+2023,Q2,Electronics,Mobile App,40,6879863.02,264,7.12,4.35
+2023,Q2,Electronics,Online,54,7409375.27,265,10.65,4.22
+2023,Q2,Groceries,In-Store,49,67419.28,269,9.59,4.1
+2023,Q2,Groceries,Mobile App,29,33985.27,163,8.79,4.14
+2023,Q2,Groceries,Online,42,55037.09,226,9.05,4.14
+2023,Q2,Home & Kitchen,In-Store,49,1469212.58,271,10.92,4.14
+2023,Q2,Home & Kitchen,Mobile App,32,915039.45,188,8.44,3.59
+2023,Q2,Home & Kitchen,Online,57,1678373.01,336,9.82,4.19
+2023,Q2,Personal Care,In-Store,45,89880.58,252,10.22,4.18
+2023,Q2,Personal Care,Mobile App,31,67947.38,175,11.94,3.65
+2023,Q2,Personal Care,Online,37,88296.38,215,9.32,4.24
+2023,Q3,Apparel,In-Store,38,423374.8,220,10.66,4.24
+2023,Q3,Apparel,Mobile App,28,314117.57,150,6.96,3.82
+2023,Q3,Apparel,Online,43,493226.54,262,7.67,3.77
+2023,Q3,Electronics,In-Store,45,5605679.37,237,11.0,4.16
+2023,Q3,Electronics,Mobile App,29,3779231.41,178,8.28,3.59
+2023,Q3,Electronics,Online,46,6276432.86,260,8.91,3.78
+2023,Q3,Groceries,In-Store,40,51356.48,225,8.88,4.1
+2023,Q3,Groceries,Mobile App,35,47529.72,214,8.71,3.66
+2023,Q3,Groceries,Online,39,57445.79,208,7.31,4.03
+2023,Q3,Home & Kitchen,In-Store,41,1331962.26,223,6.1,3.83
+2023,Q3,Home & Kitchen,Mobile App,28,937877.06,157,10.18,3.89
+2023,Q3,Home & Kitchen,Online,53,1349099.56,246,11.32,4.15
+2023,Q3,Personal Care,In-Store,37,69160.44,208,8.78,3.89
+2023,Q3,Personal Care,Mobile App,29,58190.62,155,11.9,3.86
+2023,Q3,Personal Care,Online,48,83646.99,230,9.17,3.9
+2023,Q4,Apparel,In-Store,46,524290.59,244,12.07,4.07
+2023,Q4,Apparel,Mobile App,29,379983.59,178,12.07,3.86
+2023,Q4,Apparel,Online,61,692796.03,343,9.02,4.1
+2023,Q4,Electronics,In-Store,35,4854408.86,221,10.57,4.26
+2023,Q4,Electronics,Mobile App,34,5620025.33,199,4.56,3.85
+2023,Q4,Electronics,Online,41,5323476.13,232,10.37,4.1
+2023,Q4,Groceries,In-Store,37,42782.48,185,9.32,4.03
+2023,Q4,Groceries,Mobile App,38,52196.07,199,10.66,3.84
+2023,Q4,Groceries,Online,57,68737.91,302,12.19,4.25
+2023,Q4,Home & Kitchen,In-Store,47,1525526.91,298,9.68,4.06
+2023,Q4,Home & Kitchen,Mobile App,38,1037671.88,187,7.76,3.95
+2023,Q4,Home & Kitchen,Online,53,1656145.2,300,9.06,3.92
+2023,Q4,Personal Care,In-Store,50,102695.97,286,11.4,4.04
+2023,Q4,Personal Care,Mobile App,28,54575.12,145,9.64,4.0
+2023,Q4,Personal Care,Online,50,92599.04,250,9.6,4.16
+2024,Q1,Apparel,In-Store,40,412554.53,208,9.75,4.2
+2024,Q1,Apparel,Mobile App,27,343323.87,156,5.37,3.85
+2024,Q1,Apparel,Online,58,643426.11,348,8.28,3.98
+2024,Q1,Electronics,In-Store,49,7485497.16,277,8.06,3.9
+2024,Q1,Electronics,Mobile App,31,4557123.6,150,8.55,3.94
+2024,Q1,Electronics,Online,47,6568198.47,264,10.96,3.98
+2024,Q1,Groceries,In-Store,58,75536.97,301,10.95,4.07
+2024,Q1,Groceries,Mobile App,34,50552.19,199,10.74,4.12
+2024,Q1,Groceries,Online,56,70618.72,309,9.82,4.02
+2024,Q1,Home & Kitchen,In-Store,45,1417994.73,273,8.78,3.93
+2024,Q1,Home & Kitchen,Mobile App,31,1023232.54,197,10.32,4.0
+2024,Q1,Home & Kitchen,Online,59,1858679.49,303,9.58,4.2
+2024,Q1,Personal Care,In-Store,30,55194.27,142,8.33,4.0
+2024,Q1,Personal Care,Mobile App,36,75002.55,202,13.06,3.97
+2024,Q1,Personal Care,Online,38,64004.64,176,9.34,4.11
+2024,Q2,Apparel,In-Store,44,363808.72,222,8.75,4.02
+2024,Q2,Apparel,Mobile App,26,252518.68,138,7.88,4.04
+2024,Q2,Apparel,Online,38,330705.71,213,9.47,4.0
+2024,Q2,Electronics,In-Store,31,4438356.08,181,11.77,3.74
+2024,Q2,Electronics,Mobile App,38,4509639.82,190,7.11,3.63
+2024,Q2,Electronics,Online,45,6646534.35,289,9.0,4.0
+2024,Q2,Groceries,In-Store,47,64924.3,240,13.62,4.09
+2024,Q2,Groceries,Mobile App,38,38438.05,172,9.08,4.18
+2024,Q2,Groceries,Online,36,35229.21,163,11.11,4.17
+2024,Q2,Home & Kitchen,In-Store,53,1639516.26,306,11.7,3.81
+2024,Q2,Home & Kitchen,Mobile App,32,1215219.15,185,8.75,3.88
+2024,Q2,Home & Kitchen,Online,56,1634032.38,285,8.93,4.14
+2024,Q2,Personal Care,In-Store,32,68490.8,166,6.88,4.38
+2024,Q2,Personal Care,Mobile App,36,77925.04,218,8.89,4.25
+2024,Q2,Personal Care,Online,49,71718.15,214,8.27,4.24
+2024,Q3,Apparel,In-Store,50,465340.39,266,9.2,4.22
+2024,Q3,Apparel,Mobile App,39,398417.61,219,12.05,4.1
+2024,Q3,Apparel,Online,51,510984.76,312,9.51,4.14
+2024,Q3,Electronics,In-Store,44,5241981.35,220,9.32,4.0
+2024,Q3,Electronics,Mobile App,32,3972174.35,165,7.66,4.09
+2024,Q3,Electronics,Online,40,5557427.06,212,9.38,3.92
+2024,Q3,Groceries,In-Store,38,50364.55,221,10.26,4.24
+2024,Q3,Groceries,Mobile App,24,31345.63,151,6.88,4.0
+2024,Q3,Groceries,Online,53,65205.05,295,12.17,3.91
+2024,Q3,Home & Kitchen,In-Store,42,1158431.46,242,12.14,3.93
+2024,Q3,Home & Kitchen,Mobile App,28,844419.22,153,6.96,4.04
+2024,Q3,Home & Kitchen,Online,52,1515572.67,250,8.27,4.12
+2024,Q3,Personal Care,In-Store,43,101802.73,241,9.3,4.07
+2024,Q3,Personal Care,Mobile App,38,81091.23,203,8.68,4.08
+2024,Q3,Personal Care,Online,58,120506.07,324,9.66,4.09
+2024,Q4,Apparel,In-Store,37,401782.66,220,8.92,4.03
+2024,Q4,Apparel,Mobile App,27,222503.3,109,8.89,3.63
+2024,Q4,Apparel,Online,61,579124.59,315,8.69,3.92
+2024,Q4,Electronics,In-Store,52,6479868.79,255,9.52,4.17
+2024,Q4,Electronics,Mobile App,34,4053471.37,181,12.65,4.24
+2024,Q4,Electronics,Online,53,5760361.88,279,10.47,4.02
+2024,Q4,Groceries,In-Store,39,44201.65,184,9.62,4.1
+2024,Q4,Groceries,Mobile App,33,42769.09,157,8.64,3.82
+2024,Q4,Groceries,Online,58,71432.42,324,7.16,3.71
+2024,Q4,Home & Kitchen,In-Store,56,1445276.4,292,9.11,4.12
+2024,Q4,Home & Kitchen,Mobile App,38,1528810.57,221,9.08,4.29
+2024,Q4,Home & Kitchen,Online,55,1452600.04,273,10.09,4.0
+2024,Q4,Personal Care,In-Store,40,75355.36,213,12.38,4.22
+2024,Q4,Personal Care,Mobile App,37,97501.82,227,11.62,4.11
+2024,Q4,Personal Care,Online,56,124029.33,320,7.59,3.96

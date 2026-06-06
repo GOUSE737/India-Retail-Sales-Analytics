@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Retail Analytics Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+  
+  :root {
+    --saffron: #FF6B00;
+    --navy: #003366;
+    --green: #138808;
+    --white: #FFFFFF;
+    --light: #FFF8F0;
+    --card-bg: #FFFFFF;
+    --border: #E8E8E8;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #F0F4F8; color: var(--text); }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4a8a 50%, #003380 100%);
+    padding: 20px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0,51,102,0.4);
+  }
+  header h1 { color: white; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.3px; }
+  header h1 span { color: var(--saffron); }
+  .header-sub { color: rgba(255,255,255,0.65); font-size: 0.75rem; margin-top: 2px; }
+  .flag-stripe { display: flex; gap: 6px; }
+  .stripe { width: 28px; height: 6px; border-radius: 2px; }
+
+  /* Tricolor nav accent */
+  .tricolor { height: 4px; background: linear-gradient(to right, #FF6B00 33.3%, white 33.3% 66.6%, #138808 66.6%); }
+
+  /* KPI Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; padding: 20px 28px 0; }
+  .kpi-card {
+    background: var(--card-bg); border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07); border-top: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+  }
+  .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+  .kpi-card:nth-child(1) { border-top-color: var(--saffron); }
+  .kpi-card:nth-child(2) { border-top-color: var(--navy); }
+  .kpi-card:nth-child(3) { border-top-color: var(--green); }
+  .kpi-card:nth-child(4) { border-top-color: #7C3AED; }
+  .kpi-card:nth-child(5) { border-top-color: #DC2626; }
+  .kpi-card:nth-child(6) { border-top-color: #D97706; }
+  .kpi-label { font-size: 0.65rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  .kpi-value { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 4px 0 2px; }
+  .kpi-sub { font-size: 0.68rem; color: var(--muted); }
+  .kpi-icon { position: absolute; right: 14px; top: 14px; font-size: 1.4rem; opacity: 0.15; }
+
+  /* Charts grid */
+  .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 16px 28px; }
+  .charts-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 0 28px; }
+  .charts-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 28px; }
+
+  .chart-card {
+    background: var(--card-bg); border-radius: 14px; padding: 20px 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid var(--border);
+  }
+  .chart-title {
+    font-size: 0.82rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+  }
+  .chart-sub { font-size: 0.68rem; color: var(--muted); margin-bottom: 14px; }
+  .chart-wrap { position: relative; }
+
+  /* Insight pills */
+  .insight-bar {
+    background: linear-gradient(135deg, #FFF8F0, #FFF3E0);
+    border: 1px solid #FFD9B3; border-radius: 10px;
+    padding: 12px 18px; margin: 4px 28px 16px;
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .insight-pill {
+    font-size: 0.72rem; font-weight: 500; color: #7C3D12;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .insight-pill strong { color: var(--saffron); }
+
+  /* Table */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  .tbl th { background: var(--navy); color: white; padding: 8px 10px; text-align: left; font-weight: 600; }
+  .tbl td { padding: 7px 10px; border-bottom: 1px solid #F0F0F0; }
+  .tbl tr:hover td { background: #FFF8F0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; }
+  .badge-green { background: #D1FAE5; color: #065F46; }
+  .badge-orange { background: #FEF3C7; color: #92400E; }
+  .badge-red { background: #FEE2E2; color: #991B1B; }
+
+  footer {
+    text-align: center; padding: 16px; color: var(--muted);
+    font-size: 0.7rem; border-top: 1px solid var(--border); margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🇮🇳 India Retail <span>Analytics</span> Dashboard</h1>
+    <div class="header-sub">2023–2024 · 15 Cities · 5 Categories · 5,000 Orders</div>
+  </div>
+  <div style="text-align:right; color:rgba(255,255,255,0.7); font-size:0.72rem">
+    Tools: MySQL &nbsp;·&nbsp; Excel &nbsp;·&nbsp; Tableau &nbsp;·&nbsp; Power BI &nbsp;·&nbsp; Python
+  </div>
+</header>
+<div class="tricolor"></div>
+
+<!-- KPIs -->
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-label">Total Revenue</div><div class="kpi-value">₹17.63 Cr</div><div class="kpi-sub">176.3M across all orders</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📦</div><div class="kpi-label">Total Orders</div><div class="kpi-value">5,000</div><div class="kpi-sub">27,415 units sold</div></div>
+  <div class="kpi-card"><div class="kpi-icon">👥</div><div class="kpi-label">Customers</div><div class="kpi-value">2,439</div><div class="kpi-sub">Unique customer IDs</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🛒</div><div class="kpi-label">Avg Order Value</div><div class="kpi-value">₹35,255</div><div class="kpi-sub">Per transaction</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🔁</div><div class="kpi-label">Return Rate</div><div class="kpi-value">12.7%</div><div class="kpi-sub">635 returned orders</div></div>
+  <div class="kpi-card"><div class="kpi-icon">⭐</div><div class="kpi-label">Avg Rating</div><div class="kpi-value">4.03</div><div class="kpi-sub">Customer satisfaction</div></div>
+</div>
+
+<!-- Insight Bar -->
+<div class="insight-bar">
+  <div class="insight-pill">🏆 Top Category: <strong>Electronics (73.8%)</strong></div>
+  <div class="insight-pill">💳 Top Payment: <strong>UPI (34.9%)</strong></div>
+  <div class="insight-pill">🗺️ Top State: <strong>Maharashtra (20.4%)</strong></div>
+  <div class="insight-pill">📱 Growing Channel: <strong>Mobile App</strong></div>
+  <div class="insight-pill">📈 Best QoQ: <strong>Q1 2024 +26.7% YoY</strong></div>
+</div>
+
+<!-- Row 1: Bar + Pie -->
+<div class="charts-grid">
+  <div class="chart-card">
+    <div class="chart-title">📊 Revenue by Category</div>
+    <div class="chart-sub">Total revenue contribution in ₹ Lakhs</div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="catChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">💳 Payment Mode Split</div>
+    <div class="chart-sub">Transaction count by payment method</div>
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="payChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: City + Channel + State -->
+<div class="charts-grid-3">
+  <div class="chart-card">
+    <div class="chart-title">🏙️ Top 10 Cities</div>
+    <div class="chart-sub">Revenue in ₹ Lakhs</div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="cityChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">📡 Sales by Channel</div>
+    <div class="chart-sub">Online vs In-Store vs Mobile App</div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="chanChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">🗺️ State-wise Revenue</div>
+    <div class="chart-sub">₹ Lakhs by Indian state</div>
+    <div class="chart-wrap" style="height:240px">
+      <canvas id="stateChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Quarterly + Customer Segment Table -->
+<div class="charts-grid-2">
+  <div class="chart-card">
+    <div class="chart-title">📅 Quarterly YoY Comparison</div>
+    <div class="chart-sub">2023 vs 2024 revenue by quarter (₹ Lakhs)</div>
+    <div class="chart-wrap" style="height:200px">
+      <canvas id="qtrChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">👥 RFM Customer Segments</div>
+    <div class="chart-sub">Customer classification by recency, frequency, value</div>
+    <table class="tbl">
+      <thead><tr><th>Segment</th><th>Customers</th><th>Avg Spend</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Champions</strong></td><td>312</td><td>₹1,24,000</td><td><span class="badge badge-green">High Value</span></td></tr>
+        <tr><td><strong>Loyal Customers</strong></td><td>488</td><td>₹72,000</td><td><span class="badge badge-green">Retain</span></td></tr>
+        <tr><td><strong>Potential Loyalists</strong></td><td>701</td><td>₹38,000</td><td><span class="badge badge-orange">Nurture</span></td></tr>
+        <tr><td><strong>At Risk</strong></td><td>534</td><td>₹18,000</td><td><span class="badge badge-orange">Win-back</span></td></tr>
+        <tr><td><strong>Lost Customers</strong></td><td>404</td><td>₹7,500</td><td><span class="badge badge-red">Churn</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>🇮🇳 India Retail Analytics · Built with Python · MySQL · Excel · Tableau · Power BI &nbsp;|&nbsp; GitHub Portfolio Project</footer>
+
+<script>
+const SAFFRON = '#FF6B00', NAVY = '#003366', GREEN = '#138808';
+const colors6 = [SAFFRON, NAVY, GREEN, '#7C3AED', '#DC2626', '#D97706'];
+
+// Category Chart
+new Chart(document.getElementById('catChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Electronics','Home & Kitchen','Apparel','Personal Care','Groceries'],
+    datasets: [{
+      label: 'Revenue (₹ Lakhs)',
+      data: [1301.5, 322.4, 106.0, 19.6, 13.2],
+      backgroundColor: [SAFFRON, NAVY, GREEN, '#7C3AED', '#D97706'],
+      borderRadius: 6, borderSkipped: false
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
+});
+
+// Payment Pie
+new Chart(document.getElementById('payChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['UPI','Credit Card','Debit Card','Cash','EMI','Net Banking'],
+    datasets: [{ data: [1746, 985, 922, 612, 393, 342],
+      backgroundColor: [SAFFRON, NAVY, GREEN, '#7C3AED', '#DC2626', '#D97706'],
+      borderWidth: 2, borderColor: '#fff' }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: { legend: { position: 'right', labels: { font: { size: 10 }, boxWidth: 12 } } } }
+});
+
+// City Bar (horizontal)
+new Chart(document.getElementById('cityChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Lucknow','Indore','Visakhapatnam','Hyderabad','Bengaluru','Jaipur','Mumbai','Pune','Bhopal','Delhi'],
+    datasets: [{ label: '₹ Lakhs', data: [138.3,135.7,134.8,132.5,126.5,125.5,123.0,119.7,118.3,117.2],
+      backgroundColor: NAVY, borderRadius: 4 }]
+  },
+  options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 9 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 9 } } } } }
+});
+
+// Channel Doughnut
+new Chart(document.getElementById('chanChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Online','In-Store','Mobile App'],
+    datasets: [{ data: [677.1, 590.8, 494.9],
+      backgroundColor: [SAFFRON, NAVY, GREEN], borderWidth: 2, borderColor: '#fff' }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '55%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 12 } } } }
+});
+
+// State Bar
+new Chart(document.getElementById('stateChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Maharashtra','M.P.','Gujarat','U.P.','A.P.','Telangana','Karnataka','Rajasthan','Delhi','W. Bengal'],
+    datasets: [{ label: '₹ Lakhs', data: [359.9,254.0,182.5,138.3,134.8,132.5,126.5,125.5,117.2,99.9],
+      backgroundColor: GREEN, borderRadius: 4 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 9 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 8 }, maxRotation: 30 } } } }
+});
+
+// Quarterly YoY
+new Chart(document.getElementById('qtrChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+    datasets: [
+      { label: '2023', data: [194.9, 253.0, 208.8, 220.3], backgroundColor: NAVY + 'CC', borderRadius: 5 },
+      { label: '2024', data: [247.0, 213.9, 201.2, 223.8], backgroundColor: SAFFRON + 'CC', borderRadius: 5 }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 12 } } },
+    scales: { y: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 10 } } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
+});
+</script>
+</body>
+</html>

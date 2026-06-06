@@ -1,0 +1,36 @@
+{
+  "name": "India Retail Analytics",
+  "dataColors": [
+    "#FF6600",
+    "#003366",
+    "#1B5E20",
+    "#4A148C",
+    "#B71C1C",
+    "#E65100",
+    "#006064",
+    "#827717",
+    "#37474F",
+    "#880E4F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#003366",
+  "tableAccent": "#FF6600",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "fontFamily": [{ "value": "Segoe UI" }],
+        "fontSize": [{ "value": 11 }]
+      }
+    },
+    "card": {
+      "*": {
+        "background": [{ "solid": { "color": "#FFF3E0" } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [{ "solid": { "color": "#F5F5F5" } }]
+      }
+    }
+  }
+}
